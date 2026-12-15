@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #1f2937;
+}
+
+/* ألوان Portex: كل لون بيطلع منه classes زي bg-navy و text-orange */
+@theme {
+  --color-navy: #0b2a4a;
+  --color-orange: #ff7a1a;
+  --color-surface: #f5f7fa;
+  --color-line: #e1e6ee;
+  --color-muted: #4b5563;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-cairo), Arial, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
