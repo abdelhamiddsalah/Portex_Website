@@ -62,7 +62,7 @@ export default function AdminOrdersPage() {
           <p className="py-6 text-center text-muted">مفيش طلبات مطابقة.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] border-collapse">
+            <table className="stack w-full min-w-[760px] border-collapse">
               <thead>
                 <tr>
                   {HEADS.map((h, i) => (

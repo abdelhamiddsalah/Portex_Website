@@ -47,7 +47,8 @@ export default function InvoicesPage() {
         ) : invoices.length === 0 ? (
           <p className="py-6 text-muted">مفيش فواتير لسه. بتظهر بعد أول طلب.</p>
         ) : (
-          <div className="overflow-x-auto">
+          <>
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full min-w-[620px] border-collapse">
               <thead>
                 <tr>
@@ -94,6 +95,33 @@ export default function InvoicesPage() {
               </tbody>
             </table>
           </div>
+          <ul className="m-0 flex list-none flex-col gap-3 p-0 md:hidden">
+            {invoices.map((inv) => (
+              <li key={inv.id} className="rounded-xl border border-line p-4">
+                <div className="mb-1.5 flex items-center justify-between gap-2">
+                  <b>{inv.id}</b>
+                  <span className={`inline-block whitespace-nowrap rounded-full px-3 py-0.5 text-[13px] font-semibold ${inv.paid ? "bg-green-100 text-green-800" : "bg-amber-100 text-amber-800"}`}>
+                    {inv.paid ? "مدفوعة" : "قيد الإصدار"}
+                  </span>
+                </div>
+                <p className="text-sm text-muted">
+                  طلب{" "}
+                  <Link href={`/orders/${inv.orderId}`} className="font-bold text-navy underline">#{inv.orderId}</Link> · {inv.date}
+                </p>
+                <p className="mt-1 font-bold">{inv.amount.toLocaleString("en-US")} جنيه</p>
+                {inv.paid && (
+                  <button
+                    type="button"
+                    onClick={() => setNotice("تحميل الفاتورة PDF هيتفعّل لما نربط النظام.")}
+                    className="mt-2 min-h-11 rounded-xl border-2 border-navy px-4 text-sm font-bold text-navy hover:bg-navy/5"
+                  >
+                    تحميل
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+          </>
         )}
         <p className="mt-3 text-[13px] text-muted">الفاتورة بتتاح بعد تسليم الطلب.</p>
         {notice && (

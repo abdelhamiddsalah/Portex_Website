@@ -50,7 +50,7 @@ export default function DriverEarningsPage() {
       <section className={dBox}>
         <h2 className="mb-3.5 text-[19px] font-bold text-navy">آخر الرحلات</h2>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[560px] border-collapse">
+          <table className="stack w-full min-w-[560px] border-collapse">
             <thead>
               <tr>
                 {HEADS.map((h) => (

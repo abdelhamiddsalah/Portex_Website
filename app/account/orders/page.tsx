@@ -66,7 +66,8 @@ export default function AccountOrdersPage() {
           </Link>
         </div>
       ) : (
-        <div className="overflow-x-auto">
+        <>
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full min-w-[640px] border-collapse">
             <thead>
               <tr>
@@ -110,6 +111,27 @@ export default function AccountOrdersPage() {
             </tbody>
           </table>
         </div>
+        <ul className="m-0 flex list-none flex-col gap-3 p-0 md:hidden">
+          {shown.map((o) => {
+            const st = orderStatus(o);
+            return (
+              <li key={o.id} className="rounded-xl border border-line p-4">
+                <div className="mb-1.5 flex items-center justify-between gap-2">
+                  <Link href={`/orders/${o.id}`} className="font-bold text-navy underline">
+                    #{o.id}
+                  </Link>
+                  <span className={`inline-block whitespace-nowrap rounded-full px-3 py-0.5 text-[13px] font-semibold ${st.cls}`}>
+                    {st.label}
+                  </span>
+                </div>
+                <p className="text-[15px]">{o.from} ← {o.to}</p>
+                <p className="mt-1 text-sm text-muted">{o.vehicleName} · {o.date ?? "اليوم"}</p>
+                <p className="mt-1 font-bold">{o.total.toLocaleString("en-US")} جنيه</p>
+              </li>
+            );
+          })}
+        </ul>
+        </>
       )}
 
       <p className="mt-3 text-[13px] text-muted">

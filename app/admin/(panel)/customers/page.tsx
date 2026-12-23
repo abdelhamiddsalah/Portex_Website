@@ -55,7 +55,7 @@ export default function AdminCustomersPage() {
         <section className={aBox}>
           <h2 className={aTitle}>كل العملاء</h2>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px] border-collapse">
+            <table className="stack w-full min-w-[720px] border-collapse">
               <thead><tr><Th>العميل</Th><Th>النوع</Th><Th>مستوى الثقة</Th><Th>الحد الائتماني (جنيه)</Th><Th>الطلبات</Th><Th>الحالة</Th><Th /></tr></thead>
               <tbody>
                 {fleet.customers.map((c) => {

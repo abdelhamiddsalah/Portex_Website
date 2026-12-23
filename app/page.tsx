@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Logo, Wordmark } from "@/components/Logo";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 
 const vehicles = [
   { name: "ربع نقل", desc: "للشحنات الصغيرة والتوصيل داخل المدينة." },
@@ -23,26 +24,12 @@ const btn = "min-h-12 rounded-xl px-6 text-base font-bold transition-colors";
 export default function Home() {
   return (
     <>
-      <header className="border-b border-line bg-white">
-        <div className="mx-auto flex h-[76px] max-w-6xl items-center justify-between px-8">
-          <Link href="/">
-            <Logo />
-          </Link>
-          <nav className="hidden gap-7 font-semibold md:flex">
-            <a href="#sizes">الأحجام</a>
-            <a href="#how">إزاي بنشتغل</a>
-            <a href="#contact">تواصل معنا</a>
-          </nav>
-          <Link href="/login" className={`${btn} flex items-center bg-orange text-navy hover:bg-[#ff8d3a]`}>
-            احجز الآن
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main className="flex-1">
         {/* Hero */}
         <section className="bg-navy py-16 md:py-20">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-8 md:grid-cols-[1.1fr_.9fr]">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-8 md:grid-cols-[1.1fr_.9fr]">
             <div className="flex flex-col gap-5">
               <h1 className="text-4xl font-extrabold leading-tight text-white md:text-[52px]">
                 بضاعتك توصل..
@@ -90,7 +77,7 @@ export default function Home() {
 
         {/* Vehicle sizes */}
         <section id="sizes" className="py-16 md:py-[72px]">
-          <div className="mx-auto max-w-6xl px-8">
+          <div className="mx-auto max-w-6xl px-4 sm:px-8">
             <h2 className="mb-2 text-3xl font-bold text-navy md:text-[34px]">
               عربية على قد حمولتك
             </h2>
@@ -110,7 +97,7 @@ export default function Home() {
 
         {/* How it works */}
         <section id="how" className="bg-surface py-16">
-          <div className="mx-auto max-w-6xl px-8">
+          <div className="mx-auto max-w-6xl px-4 sm:px-8">
             <h2 className="mb-7 text-3xl font-bold text-navy md:text-[34px]">
               إزاي بنشتغل
             </h2>
@@ -132,7 +119,7 @@ export default function Home() {
 
         {/* CTA */}
         <section className="bg-orange py-12">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 px-8">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 px-4 sm:px-8">
             <h2 className="text-3xl font-bold text-navy">جاهز تنقل بضاعتك؟</h2>
             <Link href="/login" className={`${btn} flex items-center bg-navy text-white hover:bg-[#12385f]`}>
               ابدأ دلوقتي
@@ -141,20 +128,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer id="contact" className="bg-navy py-10 text-[#d6e0ec]">
-        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-5 px-8">
-          <Wordmark light />
-          <div className="leading-8">
-            واتساب: [رقم الواتساب]
-            <br />
-            البريد: [البريد الإلكتروني]
-          </div>
-          <div className="flex flex-col items-end gap-1 self-end text-sm">
-            <Link href="/driver/login" className="underline">بوابة السواقين</Link>
-            <span>© Portex</span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

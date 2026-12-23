@@ -101,7 +101,7 @@ export default function AdminPricingPage() {
           <h2 className={aTitle}>أسعار العملاء لكل عربية</h2>
           <form onSubmit={saveRates} noValidate>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[560px] border-collapse">
+              <table className="stack w-full min-w-[560px] border-collapse">
                 <thead><tr><Th>العربية</Th><Th>سعر الكيلو (جنيه)</Th><Th>سعر الفتح (جنيه)</Th><Th>الحد الأدنى (جنيه)</Th></tr></thead>
                 <tbody>
                   {VEHICLES.map((v) => (

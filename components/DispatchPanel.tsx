@@ -15,7 +15,7 @@ export function DispatchPanel({
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[560px] border-collapse">
+      <table className="stack w-full min-w-[560px] border-collapse">
         <thead>
           <tr>
             {["السواق", "الموقع الحالي", "المسافة للتحميل", "التقييم", ""].map((h, i) => (

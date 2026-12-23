@@ -17,7 +17,7 @@ export function AccountTabs() {
   return (
     <nav
       aria-label="أقسام الحساب"
-      className="mb-5 flex flex-wrap border-b border-[#d9dee6]"
+      className="mb-5 flex overflow-x-auto whitespace-nowrap border-b border-[#d9dee6]"
     >
       {TABS.map((t) => {
         const active = pathname === t.href;

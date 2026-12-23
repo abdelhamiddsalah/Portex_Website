@@ -88,7 +88,7 @@ export default function NewOrderPage() {
 
   const header = (
     <header className="border-b border-line bg-white">
-      <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between px-8">
+      <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between px-4 sm:px-8">
         <Link href="/">
           <Logo />
         </Link>
@@ -138,7 +138,7 @@ export default function NewOrderPage() {
   return (
     <>
       {header}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-8 pb-12 pt-8">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-8 pb-28 pt-8 md:pb-12">
         <h1 className="mb-5 text-[34px] font-extrabold text-navy">طلب نقل جديد</h1>
 
         <div className="grid items-start gap-6 md:grid-cols-[1.5fr_.85fr]">
@@ -255,19 +255,33 @@ export default function NewOrderPage() {
               </p>
             )}
             {error && (
-              <p role="alert" className="mb-1 text-sm font-semibold text-red-800">
+              <p role="alert" className="mb-1 hidden text-sm font-semibold text-red-800 md:block">
                 {error}
               </p>
             )}
-            <button type="button" onClick={confirm} className={`${btn} bg-orange text-navy hover:bg-[#ff8d3a]`}>
+            <button type="button" onClick={confirm} className={`hidden md:block ${btn} bg-orange text-navy hover:bg-[#ff8d3a]`}>
               أكّد الطلب
             </button>
-            <p className="mt-1 text-center text-[13px] text-muted">
+            <p className="mt-1 hidden text-center text-[13px] text-muted md:block">
               هتتابع شحنتك بعد التأكيد.
             </p>
           </aside>
         </div>
       </main>
+      <div className="fixed inset-x-0 bottom-0 z-10 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line bg-white px-4 py-3 md:hidden">
+        {error && (
+          <p role="alert" className="w-full text-sm font-semibold text-red-800">
+            {error}
+          </p>
+        )}
+        <div>
+          <div className="text-xs text-muted">الإجمالي</div>
+          <b className="text-xl text-navy">{quote ? formatEGP(quote.total) : "-"}</b>
+        </div>
+        <button type="button" onClick={confirm} className="min-h-12 rounded-xl bg-orange px-8 text-base font-bold text-navy hover:bg-[#ff8d3a]">
+          أكّد الطلب
+        </button>
+      </div>
     </>
   );
 }

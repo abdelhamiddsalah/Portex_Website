@@ -97,7 +97,7 @@ export default function AdminReportsPage() {
       <div className="grid items-start gap-5 xl:grid-cols-2">
         <section className={aBox}>
           <h2 className={aTitle}>أكتر الخطوط طلبًا</h2>
-          <table className="w-full border-collapse">
+          <table className="stack w-full border-collapse">
             <thead><tr><Th>الخط</Th><Th>الطلبات</Th><Th>القيمة (جنيه)</Th></tr></thead>
             <tbody>
               {routes.map(([label, v]) => (
@@ -108,7 +108,7 @@ export default function AdminReportsPage() {
         </section>
         <section className={aBox}>
           <h2 className={aTitle}>أكتر العملاء طلبًا</h2>
-          <table className="w-full border-collapse">
+          <table className="stack w-full border-collapse">
             <thead><tr><Th>العميل</Th><Th>الطلبات</Th></tr></thead>
             <tbody>
               {topCustomers.map((c) => (

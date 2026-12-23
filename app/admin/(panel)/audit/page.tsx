@@ -54,7 +54,7 @@ export default function AdminAuditPage() {
           <p className="py-6 text-center text-muted">مفيش عمليات مطابقة.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] border-collapse">
+            <table className="stack w-full min-w-[820px] border-collapse">
               <thead><tr><Th>الوقت</Th><Th>الأدمن</Th><Th>الإجراء</Th><Th>على</Th><Th>قبل</Th><Th>بعد</Th><Th>السبب</Th></tr></thead>
               <tbody>
                 {shown.map((e) => (

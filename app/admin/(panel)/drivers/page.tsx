@@ -78,7 +78,7 @@ export default function AdminDriversPage() {
         <section className={aBox}>
           <h2 className={aTitle}>كل السواقين</h2>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] border-collapse">
+            <table className="stack w-full min-w-[820px] border-collapse">
               <thead>
                 <tr><Th>السواق</Th><Th>العربية</Th><Th>الملكية</Th><Th>رخصة القيادة تنتهي</Th><Th>حالة الحساب</Th><Th>التوفر</Th><Th /></tr>
               </thead>

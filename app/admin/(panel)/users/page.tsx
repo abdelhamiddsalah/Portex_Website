@@ -69,7 +69,7 @@ export default function AdminUsersPage() {
         <section className={aBox}>
           <h2 className={aTitle}>فريق Portex</h2>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] border-collapse">
+            <table className="stack w-full min-w-[680px] border-collapse">
               <thead><tr><Th>الاسم</Th><Th>الدور</Th><Th>2FA</Th><Th>آخر دخول</Th><Th>الحالة</Th><Th /></tr></thead>
               <tbody>
                 {users.map((u) => (
@@ -117,7 +117,7 @@ export default function AdminUsersPage() {
       <section className={aBox}>
         <h2 className={aTitle}>مصفوفة الصلاحيات</h2>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] border-collapse">
+          <table className="stack w-full min-w-[640px] border-collapse">
             <thead><tr><Th>الصلاحية</Th>{ROLES.map((r) => <Th key={r}>{ROLE_LABEL[r]}</Th>)}</tr></thead>
             <tbody>
               {PERMISSIONS.map((p) => (

@@ -42,7 +42,7 @@ export default function AdminComplaintsPage() {
           <p className="py-6 text-center text-muted">مفيش شكاوى في القسم ده.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px] border-collapse">
+            <table className="stack w-full min-w-[720px] border-collapse">
               <thead><tr><Th>الشكوى</Th><Th>الطلب</Th><Th>العميل</Th><Th>النوع</Th><Th>التاريخ</Th><Th>الحالة</Th><Th /></tr></thead>
               <tbody>
                 {shown.map((c) => {

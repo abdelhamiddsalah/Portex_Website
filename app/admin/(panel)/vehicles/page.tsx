@@ -56,7 +56,7 @@ export default function AdminVehiclesPage() {
         <section className={aBox}>
           <h2 className={aTitle}>كل العربيات</h2>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px] border-collapse">
+            <table className="stack w-full min-w-[720px] border-collapse">
               <thead><tr><Th>اللوحة</Th><Th>النوع</Th><Th>الملكية</Th><Th>السواق</Th><Th>رخصة العربية تنتهي</Th><Th>الحالة</Th><Th /></tr></thead>
               <tbody>
                 {fleet.vehicles.map((v) => {

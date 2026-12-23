@@ -26,3 +26,58 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
 }
+
+/* الجداول على الموبايل: كل صف يتحول لكارت (التسميات بتتكتب من StackTables) */
+@media (max-width: 767px) {
+  table.stack {
+    display: block;
+    min-width: 0 !important;
+  }
+  .stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .stack tbody {
+    display: block;
+  }
+  .stack tr {
+    display: block;
+    margin-bottom: 12px;
+    padding: 4px 14px;
+    border: 1px solid #e1e6ee;
+    border-radius: 12px;
+    background: #f5f7fa;
+  }
+  .stack td {
+    position: relative;
+    display: block;
+    min-height: 38px;
+    padding: 8px 0 !important;
+    padding-inline-start: 42% !important;
+    border-bottom: 1px solid #e1e6ee !important;
+    text-align: start;
+  }
+  .stack td:last-child {
+    border-bottom: 0 !important;
+  }
+  .stack td::before {
+    content: attr(data-label);
+    position: absolute;
+    inset-inline-start: 0;
+    top: 10px;
+    width: 38%;
+    color: #4b5563;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .stack td[data-label=""] {
+    padding-inline-start: 0 !important;
+  }
+  .stack td[data-label=""]::before {
+    display: none;
+  }
+}

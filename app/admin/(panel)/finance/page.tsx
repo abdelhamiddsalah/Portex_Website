@@ -59,7 +59,7 @@ export default function AdminFinancePage() {
       <section className={aBox}>
         <h2 className={aTitle}>مستحقات السواقين</h2>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] border-collapse">
+          <table className="stack w-full min-w-[640px] border-collapse">
             <thead><tr><Th>السواق</Th><Th>رحلات مكتملة</Th><Th>المبلغ (جنيه)</Th><Th>الاستحقاق</Th><Th>الحالة</Th><Th /></tr></thead>
             <tbody>
               {payouts.map((p) => (
